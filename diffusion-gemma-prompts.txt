@@ -1,0 +1,10 @@
+Answer in about 250 words: explain block diffusion generation, canvas tokens, and denoising steps for a new engineer.
+Answer in about 500 words: write a practical guide for benchmarking a diffusion language model with CLI and server modes.
+Answer in about 1000 words: compare autoregressive decoding and block diffusion decoding, including latency, throughput, and output quality tradeoffs.
+Answer in about 1500 words: produce a detailed troubleshooting playbook for GGUF model export, model loading, prompt formatting, and server response validation.
+Answer in about 2000 words: write a technical design note for an OpenAI-compatible diffusion model server, including request handling, usage accounting, streaming, metrics, and failure modes.
+Answer in about 3000 words: create a benchmark analysis report template that explains warmups, repeats, prompt diversity, canvas token throughput, per-step latency, denoising steps, and result interpretation.
+Answer in about 5000 words: write a comprehensive operations guide for deploying a block-diffusion model locally, covering hardware setup, CUDA tuning, context sizing, prompt design, benchmarking, monitoring, and rollback.
+Answer in about 7500 words: produce a deeply structured performance investigation report for a regression in a diffusion denoising loop, with symptoms, hypotheses, experiments, metrics, findings, and next actions.
+Answer in about 10000 words: write an end-to-end handbook for exporting, validating, benchmarking, and serving a diffusion Gemma GGUF model with both CLI and OpenAI-compatible server workflows.
+Answer in about 12000 words: produce a long-form architecture and benchmarking whitepaper for diffusion language models, including model export, GGUF metadata, denoising loops, GPU sampling, context limits, prompt sweeps, reporting, and production readiness.
