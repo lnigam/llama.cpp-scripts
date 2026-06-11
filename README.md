@@ -30,6 +30,23 @@ If `--prompt-file` is omitted, the scripts use `--prompt`.
 The included `diffusion-gemma-prompts.txt` asks for progressively longer
 answers so the benchmark can exercise different generated block counts.
 
+## Current defaults
+
+The scripts are aligned with the current Diffusion Gemma CUDA defaults:
+
+- Context size defaults to `8096`.
+- Denoising steps default to `48`.
+- Top-k is not passed by default, so the binaries use full softmax (`top_k=0`).
+- EOS is respected by default. The server script only sends `ignore_eos` when
+  `--ignore-eos` is passed.
+- `--run-max-denoising-step` is not passed by default, so the device stop state
+  is read each denoising step and blocks can stop early.
+- The CUDA fast paths that are binary defaults are not passed explicitly by the
+  scripts. Use the `--no-*` switches when you want to benchmark an opt-out.
+- The scripts pass `--diffusion-cuda-mmq-max-x 64` by default. Use
+  `--diffusion-cuda-mmq-max-x 0` to disable that process override, or pass a
+  different positive value to test another MMQ tile cap.
+
 ## Output layout
 
 Use `--output-dir` to choose where results are written. If omitted, the current
@@ -90,6 +107,12 @@ Useful options:
 - `--ctx-size`: context size passed to the CLI. Default: `8096`.
 - `--n-predict`: maximum output tokens requested from the CLI.
 - `--diffusion-steps`: default denoising steps per block. Default: `48`.
+- `--diffusion-cuda-mmq-max-x`: MMQ tile cap passed to the CLI. Default: `64`.
+- `--top-k`: optional top-k override. Omitted by default, which keeps
+  Diffusion Gemma on full softmax (`top_k=0`).
+- `--no-diffusion-cuda-fused-full-softmax`,
+  `--no-diffusion-cuda-fast-top-k`, and related diffusion CUDA switches can be
+  used to opt out of binary defaults for ablation runs.
 - `--repeat`: kept benchmark runs per prompt.
 - `--warmup`: warmup runs per prompt, recorded but excluded from summaries.
 
@@ -113,7 +136,11 @@ Useful options:
 - `--ctx-size`: context size passed to the server. Default: `8096`.
 - `--max-tokens`: maximum output tokens requested per request.
 - `--diffusion-steps`: server default denoising steps per block. Default: `48`.
+- `--diffusion-cuda-mmq-max-x`: MMQ tile cap passed to the server. Default: `64`.
 - `--request-diffusion-steps`: per-request denoising step override.
+- `--top-k`: server-level top-k override. Omitted by default, which keeps the
+  server on full softmax (`top_k=0`).
+- `--request-top-k`: per-request top-k override.
 - `--endpoint`: `chat` or `completion`. Default: `chat`.
 - `--host` and `--port`: server bind address. Defaults: `127.0.0.1:18081`.
 - `--repeat`: kept benchmark runs per prompt.
