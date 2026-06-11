@@ -127,8 +127,24 @@ def build_server_command(args: argparse.Namespace) -> list[str]:
         cmd.append("--no-diffusion-device-denoise-loop")
     if args.diffusion_pin_host_outputs:
         cmd.append("--diffusion-pin-host-outputs")
+    if args.diffusion_fused_self_cond_embd:
+        cmd.append("--diffusion-fused-self-cond-embd")
+    if args.diffusion_fuse_final_softcap:
+        cmd.append("--diffusion-fuse-final-softcap")
+    if args.diffusion_cuda_direct_self_cond:
+        cmd.append("--diffusion-cuda-direct-self-cond")
+    if args.diffusion_cuda_final_tokens_on_stop:
+        cmd.append("--diffusion-cuda-final-tokens-on-stop")
+    if args.diffusion_cuda_fused_top_k_sample:
+        cmd.append("--diffusion-cuda-fused-top-k-sample")
+    if args.diffusion_cuda_parallel_full_softmax:
+        cmd.append("--diffusion-cuda-parallel-full-softmax")
+    if args.no_diffusion_cuda_fused_full_softmax:
+        cmd.append("--no-diffusion-cuda-fused-full-softmax")
     if args.no_diffusion_cuda_fast_top_k:
         cmd.append("--no-diffusion-cuda-fast-top-k")
+    if args.diffusion_cuda_mmq_max_x is not None:
+        cmd.extend(["--diffusion-cuda-mmq-max-x", str(args.diffusion_cuda_mmq_max_x)])
     if args.diffusion_self_cond_top_k is not None:
         cmd.extend(["--diffusion-self-cond-top-k", str(args.diffusion_self_cond_top_k)])
     if args.diffusion_input_gpu_groups is not None:
@@ -551,7 +567,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-diffusion-device-selfcond", action="store_true")
     parser.add_argument("--no-diffusion-device-denoise-loop", action="store_true")
     parser.add_argument("--diffusion-pin-host-outputs", action="store_true")
+    parser.add_argument("--diffusion-fused-self-cond-embd", action="store_true")
+    parser.add_argument("--diffusion-fuse-final-softcap", action="store_true")
+    parser.add_argument("--diffusion-cuda-direct-self-cond", action="store_true")
+    parser.add_argument("--diffusion-cuda-final-tokens-on-stop", action="store_true")
+    parser.add_argument("--diffusion-cuda-fused-top-k-sample", action="store_true")
+    parser.add_argument("--diffusion-cuda-parallel-full-softmax", action="store_true")
+    parser.add_argument("--no-diffusion-cuda-fused-full-softmax", action="store_true")
     parser.add_argument("--no-diffusion-cuda-fast-top-k", action="store_true")
+    parser.add_argument("--diffusion-cuda-mmq-max-x", type=int, default=64)
     parser.add_argument("--diffusion-self-cond-top-k", type=int, default=None)
     parser.add_argument("--diffusion-input-gpu-groups", type=int, default=None)
     parser.add_argument("--diffusion-default-top-k", type=int, default=None)
